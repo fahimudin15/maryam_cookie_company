@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Place your order for delicious homemade cookies from Maryam's Cookie Company">
+    <title>🍪 Order Cookies | Maryam's Cookie Company</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .order-form {
+            max-width: 800px;
+            margin: 3rem auto;
+            padding: 2rem;
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 2px rgba(160, 82, 45, 0.2);
+        }
+        
+        .form-control.error {
+            border-color: #ff4444;
+        }
+        
+        .error-message {
+            color: #ff4444;
+            font-size: 0.8rem;
+            margin-top: 0.25rem;
+            display: block;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+        
+        .cookie-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .cookie-option {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .cookie-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-color: var(--secondary-color);
+        }
+        
+        .cookie-option img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+            border: 3px solid var(--light-color);
+        }
+        
+        .cookie-option h4 {
+            margin: 0.5rem 0;
+            color: var(--accent-color);
+        }
+        
+        .cookie-option p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+        
+        .price {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+        
+        .quantity-btn {
+            background-color: var(--light-color);
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+        
+        .quantity-btn:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .quantity-input {
+            width: 50px;
+            text-align: center;
+            margin: 0 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 0.3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .order-form {
+                margin: 1rem;
+                padding: 1rem;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                margin-bottom: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <a href="../index.html">
+                    <img src="C:\Users\LC\Desktop\engr_internship\maryam_cookie_company\maryam_logo.png" alt="Maryam Cookie Company Logo">
+                    <h1>Maryam's Cookies</h1>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="recipe.html">Recipes</a></li>
+                <li><a href="order_form.html" class="active">Order Now</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Order Form Section -->
+    <main class="container">
+        <h1 class="section-title" style="text-align: center; margin-top: 2rem;">Place Your Order</h1>
+        <p style="text-align: center; margin-bottom: 2rem;">Fill out the form below to place your order for our delicious homemade cookies.</p>
+        
+        <form id="orderForm" class="order-form" onsubmit="return validateForm()" action="#" method="POST">
+            <h2>Contact Information</h2>
+            <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="name" class="form-control" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" class="form-control" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" name="phone" class="form-control" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="address">Delivery Address *</label>
+                <textarea id="address" name="address" rows="3" class="form-control" required></textarea>
+            </div>
+            
+            <h2>Cookie Selection</h2>
+            <p>Choose from our delicious cookie options below:</p>
+            
+            <div class="cookie-options">
+                <div class="cookie-option" onclick="selectCookie('chocolate-chip')">
+                    <img src="../images/chocolate-chip.jpg" alt="Chocolate Chip Cookies">
+                    <h4>Classic Chocolate Chip</h4>
+                    <p>Our signature cookie with premium chocolate chips</p>
+                    <div class="price">$12/dozen</div>
+                    <div class="quantity-selector">
+                        <button type="button" class="quantity-btn" onclick="event.stopPropagation(); updateQuantity('chocolate-chip', -1)">-</button>
+                        <input type="number" id="chocolate-chip-qty" value="0" min="0" class="quantity-input" readonly>
+                        <button type="button" class="quantity-btn" onclick="event.stopPropagation(); updateQuantity('chocolate-chip', 1)">+</button>
+                    </div>
+                </div>
+                
+                <div class="cookie-option" onclick="selectCookie('peanut-butter')">
+                    <img src="../images/peanut-butter.jpg" alt="Peanut Butter Cookies">
+                    <h4>Peanut Butter</h4>
+                    <p>Rich and nutty with a soft, chewy center</p>
+                    <div class="price">$14/dozen</div>
+                    <div class="quantity-selector">
+                        <button type="button" class="quantity-btn" onclick="event.stopPropagation(); updateQuantity('peanut-butter', -1)">-</button>
+                        <input type="number" id="peanut-butter-qty" value="0" min="0" class="quantity-input" readonly>
+                        <button type="button" class="quantity-btn" onclick="event.stopPropagation(); updateQuantity('peanut-butter', 1)">+</button>
+                    </div>
+                </div>
+                
+                <div class="cookie-option" onclick="selectCookie('sugar')">
+                    <img src="../images/sugar-cookie.jpg" alt="Sugar Cookies">
+                    <h4>Classic Sugar</h4>
+                    <p>Buttery and sweet, perfect for decorating</p>
+                    <div class="price">$10/dozen</div>
+                    <div class="quantity-selector">
+                        <button type="button" class="quantity-btn" onclick="event.stopPropagation(); updateQuantity('sugar', -1)">-</button>
+                        <input type="number" id="sugar-qty" value="0" min="0" class="quantity-input" readonly>
+                        <button type="button" class="quantity-btn" onclick="event.stopPropagation(); updateQuantity('sugar', 1)">+</button>
+                    </div>
+                </div>
+            </div>
+            
+            <input type="hidden" id="selected_cookies" name="selected_cookies">
+            
+            <div class="form-group">
+                <label for="delivery-date">Preferred Delivery Date *</label>
+                <input type="date" id="delivery-date" name="delivery_date" class="form-control" min="" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="special-instructions">Special Instructions</label>
+                <textarea id="special-instructions" name="special_instructions" rows="3" class="form-control" placeholder="Any allergies, special requests, or delivery instructions"></textarea>
+            </div>
+            
+            <div class="form-actions">
+                <a href="../index.html" class="btn btn-secondary">Cancel</a>
+                <button type="submit" class="btn">Place Order</button>
+            </div>
+        </form>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content container">
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: info@maryamcookies.com</p>
+                <p>Phone: (123) 456-7890</p>
+            </div>
+            <div class="footer-section">
+                <h3>Visit Us</h3>
+                <p>123 Cookie Street</p>
+                <p>Lagos, Nigeria</p>
+            </div>
+            <div class="footer-section">
+                <h3>Business Hours</h3>
+                <p>Monday - Friday: 9am - 6pm</p>
+                <p>Saturday: 10am - 4pm</p>
+                <p>Sunday: Closed</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Maryam's Cookie Company. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Set minimum delivery date to tomorrow
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            
+            const yyyy = tomorrow.getFullYear();
+            const mm = String(tomorrow.getMonth() + 1).padStart(2, '0');
+            const dd = String(tomorrow.getDate()).padStart(2, '0');
+            
+            const minDate = yyyy + '-' + mm + '-' + dd;
+            document.getElementById('delivery-date').min = minDate;
+            
+            // Set default delivery date to tomorrow
+            document.getElementById('delivery-date').value = minDate;
+            
+            // Initialize cookie quantities
+            updateSelectedCookies();
+        });
+        
+        function selectCookie(cookieId) {
+            const qtyInput = document.getElementById(`${cookieId}-qty`);
+            const currentQty = parseInt(qtyInput.value);
+            qtyInput.value = currentQty > 0 ? 0 : 1;
+            updateSelectedCookies();
+        }
+        
+        function updateQuantity(cookieId, change) {
+            const qtyInput = document.getElementById(`${cookieId}-qty`);
+            let newQty = parseInt(qtyInput.value) + change;
+            if (newQty < 0) newQty = 0;
+            qtyInput.value = newQty;
+            updateSelectedCookies();
+        }
+        
+        function updateSelectedCookies() {
+            const cookies = [
+                { id: 'chocolate-chip', name: 'Chocolate Chip' },
+                { id: 'peanut-butter', name: 'Peanut Butter' },
+                { id: 'sugar', name: 'Sugar Cookie' }
+            ];
+            
+            const selected = [];
+            
+            cookies.forEach(cookie => {
+                const qty = parseInt(document.getElementById(`${cookie.id}-qty`).value);
+                if (qty > 0) {
+                    selected.push(`${qty} ${cookie.name}${qty > 1 ? 's' : ''}`);
+                }
+            });
+            
+            document.getElementById('selected_cookies').value = selected.join(', ');
+        }
+        
+        function validateForm() {
+            // Check if at least one cookie is selected
+            const totalQty = Array.from(document.querySelectorAll('.quantity-input')).reduce((sum, input) => {
+                return sum + parseInt(input.value);
+            }, 0);
+            
+            if (totalQty === 0) {
+                alert('Please select at least one type of cookie.');
+                return false;
+            }
+            
+            // If we get here, the form is valid
+            alert('Thank you for your order! We will contact you shortly to confirm the details.');
+            return true;
+        }
+    </script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

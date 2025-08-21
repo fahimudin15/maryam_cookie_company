@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn how to make Maryam's famous chocolate chip cookies with this easy-to-follow recipe.">
+    <title>🍪 Chocolate Chip Cookie Recipe | Maryam's Cookie Company</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .recipe-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('../images/maryam_cookie.mp4') no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .recipe-hero-content {
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .recipe-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .recipe-hero p {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .recipe-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            backdrop-filter: blur(5px);
+        }
+
+        .meta-item i {
+            color: var(--secondary-color);
+        }
+
+        .recipe-container {
+            max-width: 1000px;
+            margin: 0 auto 4rem;
+            padding: 0 1rem;
+        }
+
+        .recipe-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .recipe-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            height: 100%;
+        }
+
+        .recipe-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .recipe-image:hover img {
+            transform: scale(1.03);
+        }
+
+        .ingredients, .instructions {
+            margin-bottom: 2.5rem;
+        }
+
+        .ingredients h2, .instructions h2 {
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--secondary-color);
+            display: inline-block;
+        }
+
+        .ingredients ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .ingredients li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.8rem;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .ingredients li::before {
+            content: '•';
+            color: var(--accent-color);
+            font-size: 1.5rem;
+            position: absolute;
+            left: 0;
+            top: -2px;
+        }
+
+        .instructions ol {
+            padding-left: 1.2rem;
+        }
+
+        .instructions li {
+            margin-bottom: 1.2rem;
+            line-height: 1.7;
+            padding-left: 0.5rem;
+        }
+
+        .tips {
+            background-color: #f9f5f0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .tips h3 {
+            color: var(--accent-color);
+            margin-top: 0;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tips h3 i {
+            color: var(--primary-color);
+        }
+
+        .tips ul {
+            margin: 0;
+            padding-left: 1.8rem;
+        }
+
+        .tips li {
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .tips li::before {
+            content: '→';
+            color: var(--accent-color);
+            position: absolute;
+            left: -1.2rem;
+        }
+
+        .nutrition-info {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: #666;
+            background: #f5f5f5;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .print-recipe {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+        }
+
+        .print-recipe:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .recipe-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .recipe-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .recipe-meta {
+                flex-direction: column;
+                gap: 0.8rem;
+                align-items: center;
+            }
+            
+            .meta-item {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media print {
+            header, .recipe-hero, .print-recipe, footer {
+                display: none !important;
+            }
+            
+            .recipe-container {
+                max-width: 100%;
+                padding: 1rem;
+            }
+            
+            .recipe-content {
+                display: block;
+            }
+            
+            .recipe-image {
+                max-width: 300px;
+                float: right;
+                margin: 0 0 1rem 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <a href="../index.html">
+                    <img src="C:\Users\LC\Desktop\engr_internship\maryam_cookie_company\maryam_logo.png" alt="Maryam Cookie Company Logo">
+                    <h1>Maryam's Cookies</h1>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="recipe.html" class="active">Recipes</a></li>
+                <li><a href="order_form.html">Order Now</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Recipe Hero Section -->
+    <section class="recipe-hero">
+        <div class="recipe-hero-content">
+            <h1>Maryam's Famous Chocolate Chip Cookies</h1>
+            <p>The perfect balance of crispy edges and chewy centers, loaded with melty chocolate chips</p>
+            <div class="recipe-meta">
+                <div class="meta-item">
+                    <i class="far fa-clock"></i>
+                    <span>Prep: 15 mins</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-fire"></i>
+                    <span>Cook: 10 mins</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-cookie-bite"></i>
+                    <span>Makes: 24 cookies</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-star"></i>
+                    <span>Difficulty: Easy</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recipe Content -->
+    <div class="container">
+        <div class="recipe-container">
+            <div class="recipe-content">
+                <div class="recipe-details">
+                    <section class="ingredients">
+                        <h2>Ingredients</h2>
+                        <h3>Dry Ingredients</h3>
+                        <ul>
+                            <li>2 1/4 cups (280g) all-purpose flour</li>
+                            <li>1 tsp baking soda</li>
+                            <li>1 tsp salt</li>
+                            <li>1 cup (2 sticks) unsalted butter, softened</li>
+                            <li>3/4 cup (150g) granulated sugar</li>
+                            <li>3/4 cup (150g) packed brown sugar</li>
+                            <li>1 tsp vanilla extract</li>
+                            <li>2 large eggs</li>
+                            <li>2 cups (350g) semi-sweet chocolate chips</li>
+                            <li>1 cup chopped nuts (optional)</li>
+                        </ul>
+                    </section>
+
+                    <section class="instructions">
+                        <h2>Instructions</h2>
+                        <ol>
+                            <li>Preheat your oven to 375°F (190°C). Line baking sheets with parchment paper.</li>
+                            <li>In a small bowl, whisk together the flour, baking soda, and salt. Set aside.</li>
+                            <li>In a large bowl, beat the butter, granulated sugar, brown sugar, and vanilla extract until creamy.</li>
+                            <li>Add eggs one at a time, beating well after each addition.</li>
+                            <li>Gradually beat in the flour mixture, then stir in the chocolate chips and nuts.</li>
+                            <li>Drop by rounded tablespoon onto ungreased baking sheets.</li>
+                            <li>Bake for 9 to 11 minutes or until golden brown. Cool on baking sheets for 2 minutes; remove to wire racks to cool completely.</li>
+                        </ol>
+                    </section>
+
+                    <section class="tips">
+                        <h3><i class="fas fa-lightbulb"></i> Expert Tips</h3>
+                        <ul>
+                            <li>For chewier cookies, use 1/2 cup more brown sugar and 1/2 cup less granulated sugar.</li>
+                            <li>Chill the dough for at least 1 hour before baking for thicker cookies.</li>
+                            <li>Use room temperature ingredients for better texture.</li>
+                            <li>For consistent size, use a cookie scoop.</li>
+                            <li>Store in an airtight container to maintain freshness.</li>
+                        </ul>
+                    </section>
+
+                    <div class="nutrition-info">
+                        <h4>Nutrition Information (per cookie):</h4>
+                        <p>Calories: 150 | Fat: 8g | Carbs: 20g | Protein: 2g</p>
+                        <p><em>Nutritional information is an estimate and may vary based on specific ingredients used.</em></p>
+                    </div>
+
+                    <button onclick="window.print()" class="print-recipe">
+                        <i class="fas fa-print"></i> Print Recipe
+                    </button>
+                </div>
+
+                <div class="recipe-image">
+                    <img src="../images/maryam_cookie.jpg" alt="Freshly baked chocolate chip cookies">
+                    <div class="tips">
+                        <h3><i class="fas fa-utensils"></i> Serving Suggestions</h3>
+                        <ul>
+                            <li>Serve warm with a glass of cold milk</li>
+                            <li>Top with vanilla ice cream for an amazing cookie sundae</li>
+                            <li>Enjoy with a cup of coffee or tea</li>
+                            <li>Crumble over yogurt for a tasty breakfast treat</li>
+                        </ul>
+                    </div>
+
+                    <div class="tips" style="margin-top: 2rem;">
+                        <h3><i class="fas fa-cookie"></i> Variations</h3>
+                        <ul>
+                            <li>Add 1 cup of M&Ms or Reese's Pieces for a colorful twist</li>
+                            <li>Mix in 1/2 cup of shredded coconut for tropical flavor</li>
+                            <li>Substitute white chocolate or butterscotch chips</li>
+                            <li>Add 1 tsp of cinnamon for a warm spice note</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content container">
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: info@maryamcookies.com</p>
+                <p>Phone: (123) 456-7890</p>
+            </div>
+            <div class="footer-section">
+                <h3>Visit Us</h3>
+                <p>123 Cookie Street</p>
+                <p>Lagos, Nigeria</p>
+            </div>
+            <div class="footer-section">
+                <h3>Business Hours</h3>
+                <p>Monday - Friday: 9am - 6pm</p>
+                <p>Saturday: 10am - 4pm</p>
+                <p>Sunday: Closed</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Maryam's Cookie Company. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Add active class to current page in navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            document.querySelectorAll('nav a').forEach(link => {
+                const linkHref = link.getAttribute('href');
+                if (linkHref === currentPage || 
+                    (currentPage === '' && linkHref === 'index.html') ||
+                    (currentPage.includes('recipe') && linkHref.includes('recipe')) ||
+                    (currentPage.includes('order') && linkHref.includes('order'))) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+    <script src="../js/main.js"></script>
+</body>
+</html>
